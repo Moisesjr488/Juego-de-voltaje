@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fuentes de Voltaje – Arrastra y Suelta</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <span class="badge">Circuitos Eléctricos</span>
+      <h1>Fuentes de Voltaje</h1>
+      <p class="subtitle">Relaciona cada fuente con su valor nominal</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="instructions">
+      <div class="instructions-icon">⚡</div>
+      <p>Arrastra cada etiqueta de voltaje y suéltala sobre la fuente que le corresponde.<br>
+         Cuando termines, haz clic en <strong>Comprobar</strong>.</p>
+    </section>
+
+    <section class="game-area">
+
+      <!-- Tarjetas fuente -->
+      <div class="sources-grid" id="sources-grid">
+
+        <div class="source-card" data-answer="1.5 V">
+          <div class="card-icon">🔋</div>
+          <p class="card-name">Pila AA</p>
+          <div class="drop-zone">Soltar aquí</div>
+          <div class="result-icon"></div>
+        </div>
+
+        <div class="source-card" data-answer="9 V">
+          <div class="card-icon">🔋</div>
+          <p class="card-name">Batería 9V</p>
+          <div class="drop-zone">Soltar aquí</div>
+          <div class="result-icon"></div>
+        </div>
+
+        <div class="source-card" data-answer="5 V">
+          <div class="card-icon">🔌</div>
+          <p class="card-name">Cargador USB</p>
+          <div class="drop-zone">Soltar aquí</div>
+          <div class="result-icon"></div>
+        </div>
+
+        <div class="source-card" data-answer="12 V">
+          <div class="card-icon">🚗</div>
+          <p class="card-name">Batería de Auto</p>
+          <div class="drop-zone">Soltar aquí</div>
+          <div class="result-icon"></div>
+        </div>
+
+      </div>
+
+      <!-- Etiquetas arrastrables -->
+      <div class="labels-section">
+        <p class="labels-title">Etiquetas de voltaje</p>
+        <div class="labels-row" id="labels-row">
+          <div class="label-chip" draggable="true" data-value="1.5 V">1.5 V</div>
+          <div class="label-chip" draggable="true" data-value="12 V">12 V</div>
+          <div class="label-chip" draggable="true" data-value="5 V">5 V</div>
+          <div class="label-chip" draggable="true" data-value="9 V">9 V</div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Botones de acción -->
+    <div class="actions">
+      <button class="btn btn-primary" onclick="check()">✔ Comprobar</button>
+      <button class="btn btn-secondary" onclick="resetGame()">↺ Reiniciar</button>
+    </div>
+
+    <!-- Feedback -->
+    <div class="feedback" id="feedback"></div>
+
+    <!-- Marcador -->
+    <div class="scoreboard" id="scoreboard">
+      <div class="score-item">
+        <span class="score-num" id="score-correct">0</span>
+        <span class="score-label">Correctas</span>
+      </div>
+      <div class="score-divider"></div>
+      <div class="score-item">
+        <span class="score-num" id="score-wrong">0</span>
+        <span class="score-label">Incorrectas</span>
+      </div>
+      <div class="score-divider"></div>
+      <div class="score-item">
+        <span class="score-num" id="score-attempts">0</span>
+        <span class="score-label">Intentos</span>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>Actividad asincrónica · Herramienta: Arrastrar y soltar</p>
+  </footer>
+
+  <script src="game.js"></script>
+</body>
+</html>
